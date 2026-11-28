@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>115年地方公職人員選舉｜中選會即時開票監控儀表板</title>
-  <link rel="stylesheet" href="./styles.css?v=20261128c" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -30,9 +30,22 @@
           <span class="live-dot" id="live-dot"></span>
           <label class="switch-label">
             <input type="checkbox" id="auto-refresh-toggle" checked />
-            <span>每分鐘自動更新</span>
+            <span>每</span>
           </label>
-          <span class="countdown" id="countdown-text">60s</span>
+          <select id="refresh-interval-select" class="interval-select" aria-label="自動更新間隔（分鐘）">
+            <option value="1">1 分鐘</option>
+            <option value="2">2 分鐘</option>
+            <option value="3" selected>3 分鐘</option>
+            <option value="4">4 分鐘</option>
+            <option value="5">5 分鐘</option>
+            <option value="6">6 分鐘</option>
+            <option value="7">7 分鐘</option>
+            <option value="8">8 分鐘</option>
+            <option value="9">9 分鐘</option>
+            <option value="10">10 分鐘</option>
+          </select>
+          <span class="poll-suffix">自動更新</span>
+          <span class="countdown" id="countdown-text">03:00</span>
         </div>
 
         <button id="refresh-now-btn" class="primary-btn" type="button">
@@ -118,11 +131,6 @@
               </div>
             </div>
           </div>
-
-          <label class="toggle-chip">
-            <input type="checkbox" id="outline-toggle" checked />
-            <span>顯示投票率概況</span>
-          </label>
         </div>
 
         <div id="empty-state" class="empty-state hidden">
@@ -142,6 +150,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=20261128c"></script>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>

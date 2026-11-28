@@ -1,5 +1,7 @@
 const STORAGE_KEY = 'cec_monitor_prefs_v1';
-const REFRESH_SECONDS = 60;
+const DEFAULT_REFRESH_MINUTES = 3;
+const MIN_REFRESH_MINUTES = 1;
+const MAX_REFRESH_MINUTES = 10;
 const MANUAL_REFRESH_COOLDOWN_SEC = 15;
 const SIX_MUNICIPALITIES = ['63000', '65000', '68000', '66000', '67000', '64000'];
 const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev';
@@ -21,14 +23,14 @@ const state = {
   previousVotes: new Map(),
   searchQuery: '',
   autoRefresh: true,
-  countdown: REFRESH_SECONDS,
+  refreshIntervalMin: DEFAULT_REFRESH_MINUTES,
+  countdown: DEFAULT_REFRESH_MINUTES * 60,
   manualCooldown: 0,
   isFetching: false,
   columns: 'auto',
   sortBy: 'default',
   visibleColumns: { ...DEFAULT_VISIBLE_COLUMNS },
   columnMenuOpen: false,
-  showOutline: true,
   sidebarCollapsed: false,
   sourceMode: 'local' // 'local' | 'worker' | 'static'
 };
@@ -42,6 +44,7 @@ const els = {
   summarySelected: document.getElementById('summary-selected'),
   lastSyncText: document.getElementById('last-sync-text'),
   autoRefreshToggle: document.getElementById('auto-refresh-toggle'),
+  refreshIntervalSelect: document.getElementById('refresh-interval-select'),
   countdownText: document.getElementById('countdown-text'),
   liveDot: document.getElementById('live-dot'),
   refreshNowBtn: document.getElementById('refresh-now-btn'),
@@ -53,10 +56,22 @@ const els = {
   columnPickerList: document.getElementById('column-picker-list'),
   columnResetBtn: document.getElementById('column-reset-btn'),
   columnCountBadge: document.getElementById('column-count-badge'),
-  outlineToggle: document.getElementById('outline-toggle'),
   cardsGrid: document.getElementById('cards-grid'),
   emptyState: document.getElementById('empty-state')
 };
+
+function clampRefreshMinutes(val) {
+  const n = Math.round(Number(val));
+  if (!Number.isFinite(n)) return DEFAULT_REFRESH_MINUTES;
+  return Math.min(MAX_REFRESH_MINUTES, Math.max(MIN_REFRESH_MINUTES, n));
+}
+
+function formatCountdown(totalSec) {
+  const sec = Math.max(0, Math.floor(totalSec));
+  const mins = Math.floor(sec / 60);
+  const rem = sec % 60;
+  return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+}
 
 function loadPrefs() {
   try {
@@ -75,7 +90,10 @@ function loadPrefs() {
         }
       }
     }
-    if (typeof prefs.showOutline === 'boolean') state.showOutline = prefs.showOutline;
+    if (typeof prefs.refreshIntervalMin === 'number') {
+      state.refreshIntervalMin = clampRefreshMinutes(prefs.refreshIntervalMin);
+      state.countdown = state.refreshIntervalMin * 60;
+    }
     if (typeof prefs.autoRefresh === 'boolean') state.autoRefresh = prefs.autoRefresh;
     if (typeof prefs.sidebarCollapsed === 'boolean') state.sidebarCollapsed = prefs.sidebarCollapsed;
   } catch {
@@ -92,7 +110,7 @@ function savePrefs() {
         columns: state.columns,
         sortBy: state.sortBy,
         visibleColumns: state.visibleColumns,
-        showOutline: state.showOutline,
+        refreshIntervalMin: state.refreshIntervalMin,
         autoRefresh: state.autoRefresh,
         sidebarCollapsed: state.sidebarCollapsed
       })
@@ -123,8 +141,8 @@ function getOrderedSelectedCodes() {
 function updateControlsUI() {
   els.columnsSelect.value = state.columns;
   els.sortSelect.value = state.sortBy;
-  els.outlineToggle.checked = state.showOutline;
   els.autoRefreshToggle.checked = state.autoRefresh;
+  els.refreshIntervalSelect.value = String(state.refreshIntervalMin);
   els.sidebar.classList.toggle('collapsed', state.sidebarCollapsed);
 
   const colInputs = els.columnPickerList.querySelectorAll('input[data-col-key]');
@@ -147,7 +165,7 @@ function updateControlsUI() {
   const count = state.selected.size;
   els.selectedCountBadge.textContent = `${count} / ${total}`;
   els.summarySelected.textContent = `已選 ${count} 個縣市`;
-  els.countdownText.textContent = state.autoRefresh ? `${state.countdown}s` : '暫停';
+  els.countdownText.textContent = state.autoRefresh ? formatCountdown(state.countdown) : '暫停';
   els.liveDot.classList.toggle('paused', !state.autoRefresh);
   updateRefreshButtonUI();
 }
@@ -329,7 +347,7 @@ function renderCards() {
             .join('')
         : `<p class="subtitle">${county.loading ? '正在從中選會抓取資料...' : '暫無候選人資料'}</p>`;
 
-      const outlineHtml = state.showOutline && county.outline
+      const outlineHtml = county.outline
         ? `
           <div class="card-footer">
             <span>投票率 <strong>${county.outline.turnoutRate.toFixed(2)}%</strong></span>
@@ -411,7 +429,7 @@ async function fetchLatestResults({ force = false, manual = false } = {}) {
     } else {
       const params = new URLSearchParams({
         counties: codes.join(','),
-        outline: state.showOutline ? '1' : '0'
+        outline: '1'
       });
       if (force && state.sourceMode === 'local') {
         params.set('force', '1');
@@ -471,7 +489,7 @@ async function fetchLatestResults({ force = false, manual = false } = {}) {
     els.lastSyncText.textContent = `同步失敗：${err.message}`;
   } finally {
     state.isFetching = false;
-    state.countdown = REFRESH_SECONDS;
+    state.countdown = state.refreshIntervalMin * 60;
     updateControlsUI();
     renderCards();
   }
@@ -599,15 +617,16 @@ function bindEvents() {
     }
   });
 
-  els.outlineToggle.addEventListener('change', (e) => {
-    state.showOutline = e.target.checked;
-    savePrefs();
-    fetchLatestResults({ force: false });
-  });
-
   els.autoRefreshToggle.addEventListener('change', (e) => {
     state.autoRefresh = e.target.checked;
-    if (state.autoRefresh) state.countdown = REFRESH_SECONDS;
+    if (state.autoRefresh) state.countdown = state.refreshIntervalMin * 60;
+    savePrefs();
+    updateControlsUI();
+  });
+
+  els.refreshIntervalSelect.addEventListener('change', (e) => {
+    state.refreshIntervalMin = clampRefreshMinutes(e.target.value);
+    state.countdown = state.refreshIntervalMin * 60;
     savePrefs();
     updateControlsUI();
   });
@@ -629,7 +648,7 @@ function startPollingLoop() {
     if (state.countdown <= 0) {
       fetchLatestResults({ force: true });
     } else {
-      els.countdownText.textContent = `${state.countdown}s`;
+      els.countdownText.textContent = formatCountdown(state.countdown);
     }
   }, 1000);
 }

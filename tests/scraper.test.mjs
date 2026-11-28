@@ -204,6 +204,11 @@ test('frontend defaults to Cloudflare Worker, removes source button, and worker 
 
   assert.ok(!html.includes('api-settings-btn'));
   assert.ok(!html.includes('api-settings-modal'));
+  assert.ok(!html.includes('outline-toggle'));
+  assert.ok(html.includes('id="refresh-interval-select"'));
+  assert.ok(html.includes('<option value="3" selected>3 分鐘</option>'));
+  assert.ok(html.includes('<option value="10">10 分鐘</option>'));
+  assert.ok(appJs.includes('DEFAULT_REFRESH_MINUTES = 3'));
   assert.ok(appJs.includes("const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev'"));
   assert.ok(appJs.includes('MANUAL_REFRESH_COOLDOWN_SEC'));
   assert.ok(workerJs.includes("'https://miruruuu.github.io'"));
