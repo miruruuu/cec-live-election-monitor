@@ -3,6 +3,33 @@ const REFRESH_SECONDS = 60;
 const MANUAL_REFRESH_COOLDOWN_SEC = 15;
 const SIX_MUNICIPALITIES = ['63000', '65000', '68000', '66000', '67000', '64000'];
 const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev';
+const FETCH_TIMEOUT_MS = 6000;
+
+const FALLBACK_REGIONS = ['六都', '北部', '中部', '南部', '東部', '離島'];
+const FALLBACK_COUNTIES = [
+  { code: '63000', name: '臺北市', region: '六都', typeLabel: '直轄市長' },
+  { code: '65000', name: '新北市', region: '六都', typeLabel: '直轄市長' },
+  { code: '68000', name: '桃園市', region: '六都', typeLabel: '直轄市長' },
+  { code: '66000', name: '臺中市', region: '六都', typeLabel: '直轄市長' },
+  { code: '67000', name: '臺南市', region: '六都', typeLabel: '直轄市長' },
+  { code: '64000', name: '高雄市', region: '六都', typeLabel: '直轄市長' },
+  { code: '10017', name: '基隆市', region: '北部', typeLabel: '市長' },
+  { code: '10018', name: '新竹市', region: '北部', typeLabel: '市長' },
+  { code: '10004', name: '新竹縣', region: '北部', typeLabel: '縣長' },
+  { code: '10002', name: '宜蘭縣', region: '北部', typeLabel: '縣長' },
+  { code: '10005', name: '苗栗縣', region: '中部', typeLabel: '縣長' },
+  { code: '10007', name: '彰化縣', region: '中部', typeLabel: '縣長' },
+  { code: '10008', name: '南投縣', region: '中部', typeLabel: '縣長' },
+  { code: '10009', name: '雲林縣', region: '中部', typeLabel: '縣長' },
+  { code: '10020', name: '嘉義市', region: '南部', typeLabel: '市長' },
+  { code: '10010', name: '嘉義縣', region: '南部', typeLabel: '縣長' },
+  { code: '10013', name: '屏東縣', region: '南部', typeLabel: '縣長' },
+  { code: '10015', name: '花蓮縣', region: '東部', typeLabel: '縣長' },
+  { code: '10014', name: '臺東縣', region: '東部', typeLabel: '縣長' },
+  { code: '10016', name: '澎湖縣', region: '離島', typeLabel: '縣長' },
+  { code: '09020', name: '金門縣', region: '離島', typeLabel: '縣長' },
+  { code: '09007', name: '連江縣', region: '離島', typeLabel: '縣長' }
+];
 
 const DEFAULT_VISIBLE_COLUMNS = {
   number: true,
@@ -382,6 +409,16 @@ function renderCards() {
     .join('');
 }
 
+async function fetchWithTimeout(url, options = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function fetchLatestResults({ force = false, manual = false } = {}) {
   const codes = getOrderedSelectedCodes();
   if (codes.length === 0) {
@@ -398,7 +435,7 @@ async function fetchLatestResults({ force = false, manual = false } = {}) {
   try {
     let payload;
     if (state.sourceMode === 'static') {
-      const res = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+      const res = await fetchWithTimeout(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const snapshot = await res.json();
       const wanted = new Set(codes);
@@ -416,12 +453,12 @@ async function fetchLatestResults({ force = false, manual = false } = {}) {
       }
       const base = state.sourceMode === 'worker' ? DEFAULT_WORKER_URL : '.';
       try {
-        const res = await fetch(`${base}/api/results?${params.toString()}`, { cache: 'no-store' });
+        const res = await fetchWithTimeout(`${base}/api/results?${params.toString()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         payload = await res.json();
       } catch (workerErr) {
         if (state.sourceMode === 'worker') {
-          const fallbackRes = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+          const fallbackRes = await fetchWithTimeout(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
           if (!fallbackRes.ok) throw workerErr;
           const snapshot = await fallbackRes.json();
           const wanted = new Set(codes);
@@ -624,7 +661,7 @@ async function loadMetadata() {
   const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   if (isLocalHost) {
     try {
-      const res = await fetch('./api/counties', { cache: 'no-store' });
+      const res = await fetchWithTimeout('./api/counties', { cache: 'no-store' });
       const ct = res.headers.get('content-type') || '';
       if (res.ok && ct.includes('application/json')) {
         state.sourceMode = 'local';
@@ -637,7 +674,7 @@ async function loadMetadata() {
 
   if (DEFAULT_WORKER_URL) {
     try {
-      const res = await fetch(`${DEFAULT_WORKER_URL}/api/counties`, { cache: 'no-store' });
+      const res = await fetchWithTimeout(`${DEFAULT_WORKER_URL}/api/counties`, { cache: 'no-store' });
       if (res.ok) {
         state.sourceMode = 'worker';
         return res.json();
@@ -648,24 +685,40 @@ async function loadMetadata() {
   }
 
   state.sourceMode = 'static';
-  const staticRes = await fetch('./data/counties.json', { cache: 'no-store' });
-  return staticRes.json();
+  try {
+    const staticRes = await fetchWithTimeout('./data/counties.json', { cache: 'no-store' });
+    if (staticRes.ok) return staticRes.json();
+  } catch {
+    // Fall through to built-in list
+  }
+  return { counties: FALLBACK_COUNTIES, regions: FALLBACK_REGIONS };
 }
 
 async function init() {
   loadPrefs();
   bindEvents();
 
-  const data = await loadMetadata();
-  state.counties = data.counties || [];
-  state.regions = data.regions || [];
-
-  // Filter out any stale county codes from saved prefs
-  const validCodes = new Set(state.counties.map((c) => c.code));
-  state.selected = new Set([...state.selected].filter((code) => validCodes.has(code)));
-
+  // Render sidebar & placeholder cards immediately using built-in county list
+  state.counties = FALLBACK_COUNTIES;
+  state.regions = FALLBACK_REGIONS;
+  const validInitialCodes = new Set(state.counties.map((c) => c.code));
+  state.selected = new Set([...state.selected].filter((code) => validInitialCodes.has(code)));
   renderSidebar();
   renderCards();
+
+  try {
+    const data = await loadMetadata();
+    if (Array.isArray(data?.counties) && data.counties.length > 0) {
+      state.counties = data.counties;
+      state.regions = data.regions || FALLBACK_REGIONS;
+      const validCodes = new Set(state.counties.map((c) => c.code));
+      state.selected = new Set([...state.selected].filter((code) => validCodes.has(code)));
+      renderSidebar();
+    }
+  } catch {
+    state.sourceMode = 'static';
+  }
+
   await fetchLatestResults();
   startPollingLoop();
 }

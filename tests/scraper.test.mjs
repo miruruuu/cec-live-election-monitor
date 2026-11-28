@@ -204,6 +204,9 @@ test('frontend defaults to Cloudflare Worker, removes source button, and worker 
 
   assert.ok(!html.includes('api-settings-btn'));
   assert.ok(!html.includes('api-settings-modal'));
+  assert.ok(html.includes('./app.js?v='));
+  assert.ok(html.includes('./styles.css?v='));
+  assert.ok(appJs.includes('FALLBACK_COUNTIES'));
   assert.ok(appJs.includes("const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev'"));
   assert.ok(appJs.includes('MANUAL_REFRESH_COOLDOWN_SEC'));
   assert.ok(workerJs.includes("'https://miruruuu.github.io'"));
