@@ -2,8 +2,8 @@ import { COUNTIES, COUNTY_MAP } from './counties.mjs';
 
 const CEC_BASE_URL = 'https://vote.cec.gov.tw/2026-local/zh-TW';
 const CACHE_TTL_MS = 50_000;
-const FETCH_TIMEOUT_MS = 8_000;
-const MAX_CONCURRENCY = 6;
+const FETCH_TIMEOUT_MS = 12_000;
+const MAX_CONCURRENCY = 4;
 
 const cache = new Map();
 const inflight = new Map();
@@ -199,19 +199,34 @@ export function buildCountyFileName(countyCode) {
   return `${countyCode}000000000000.html`;
 }
 
-async function fetchText(url) {
-  const res = await fetch(url, {
-    cache: 'no-store',
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; TaiwanElectionMonitor/1.0)',
-      Accept: 'text/html,*/*'
-    },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} for ${url}`);
+async function fetchText(url, allowRetry = true) {
+  let lastErr;
+  const maxAttempts = allowRetry ? 2 : 1;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    try {
+      const res = await fetch(url, {
+        cache: 'no-store',
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; TaiwanElectionMonitor/1.0)',
+          Accept: 'text/html,*/*'
+        },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status} for ${url}`);
+        if (res.status >= 500 && attempt + 1 < maxAttempts) {
+          lastErr = err;
+          continue;
+        }
+        throw err;
+      }
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt + 1 >= maxAttempts) break;
+    }
   }
-  return res.text();
+  throw lastErr;
 }
 
 /**
@@ -241,8 +256,8 @@ export async function fetchCountyResult(countyCode, { force = false, includeOutl
   const task = (async () => {
     try {
       const [tcResult, scResult] = await Promise.allSettled([
-        fetchText(tcUrl),
-        includeOutline ? fetchText(scUrl) : Promise.resolve(null)
+        fetchText(tcUrl, true),
+        includeOutline ? fetchText(scUrl, false) : Promise.resolve(null)
       ]);
 
       if (tcResult.status !== 'fulfilled') {
@@ -252,7 +267,7 @@ export async function fetchCountyResult(countyCode, { force = false, includeOutl
       const parsed = parseCandidateHtml(tcResult.value, county);
       const outline = scResult.status === 'fulfilled' && scResult.value
         ? parseOutlineHtml(scResult.value)
-        : null;
+        : (cached?.data?.outline ?? null);
 
       const data = {
         code: county.code,

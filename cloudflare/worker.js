@@ -6,8 +6,9 @@
 
 const CEC_BASE_URL = 'https://vote.cec.gov.tw/2026-local/zh-TW';
 const CACHE_TTL_MS = 45_000;
-const FETCH_TIMEOUT_MS = 8_000;
-const MAX_CONCURRENCY = 6;
+const FETCH_TIMEOUT_MS = 12_000;
+const MAX_CONCURRENCY = 3;
+const SUBREQUEST_BUDGET = 46;
 
 const COUNTIES = [
   { code: '63000', name: '臺北市', region: '六都', typeLabel: '直轄市長' },
@@ -207,19 +208,40 @@ function parseOutlineHtml(html) {
   };
 }
 
-async function fetchText(url) {
-  const res = await fetch(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; TaiwanElectionMonitor/1.0)',
-      Accept: 'text/html,*/*'
-    },
-    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.text();
+async function fetchText(url, budget, allowRetry = true) {
+  let lastErr;
+  const maxAttempts = allowRetry ? 2 : 1;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (budget && budget.remaining <= 0) {
+      throw lastErr || new Error('Subrequest budget exhausted');
+    }
+    if (budget) budget.remaining -= 1;
+    try {
+      const res = await fetch(url, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (compatible; TaiwanElectionMonitor/1.0)',
+          Accept: 'text/html,*/*'
+        },
+        signal: AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        if (res.status >= 500 && attempt + 1 < maxAttempts) {
+          lastErr = err;
+          continue;
+        }
+        throw err;
+      }
+      return await res.text();
+    } catch (err) {
+      lastErr = err;
+      if (attempt + 1 >= maxAttempts) break;
+    }
+  }
+  throw lastErr;
 }
 
-async function fetchCounty(code, { includeOutline = true }) {
+async function fetchCounty(code, { includeOutline = true, budget = null }) {
   const county = COUNTY_MAP.get(code);
   const key = `${code}:${includeOutline ? '1' : '0'}`;
   const cached = memoryCache.get(key);
@@ -231,12 +253,14 @@ async function fetchCounty(code, { includeOutline = true }) {
   const scUrl = `${CEC_BASE_URL}/SC/${file}`;
   try {
     const [tcRes, scRes] = await Promise.allSettled([
-      fetchText(tcUrl),
-      includeOutline ? fetchText(scUrl) : Promise.resolve(null)
+      fetchText(tcUrl, budget, true),
+      includeOutline ? fetchText(scUrl, budget, false) : Promise.resolve(null)
     ]);
     if (tcRes.status !== 'fulfilled') throw tcRes.reason;
     const parsed = parseCandidateHtml(tcRes.value, county);
-    const outline = scRes.status === 'fulfilled' && scRes.value ? parseOutlineHtml(scRes.value) : null;
+    const outline = scRes.status === 'fulfilled' && scRes.value
+      ? parseOutlineHtml(scRes.value)
+      : (cached?.data?.outline ?? null);
     const data = {
       code: county.code,
       name: county.name,
@@ -252,6 +276,14 @@ async function fetchCounty(code, { includeOutline = true }) {
     memoryCache.set(key, { ts: Date.now(), data });
     return data;
   } catch (err) {
+    if (cached) {
+      return {
+        ...cached.data,
+        cached: true,
+        stale: true,
+        error: err.message
+      };
+    }
     return {
       code: county.code,
       name: county.name,
@@ -303,11 +335,12 @@ export default {
       const includeOutline = url.searchParams.get('outline') !== '0';
 
       const results = new Array(codes.length);
+      const budget = { remaining: SUBREQUEST_BUDGET };
       let cursor = 0;
       async function worker() {
         while (cursor < codes.length) {
           const i = cursor++;
-          results[i] = await fetchCounty(codes[i], { includeOutline });
+          results[i] = await fetchCounty(codes[i], { includeOutline, budget });
         }
       }
       await Promise.all(
