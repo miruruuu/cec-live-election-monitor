@@ -35,10 +35,6 @@
           <span class="countdown" id="countdown-text">60s</span>
         </div>
 
-        <button id="api-settings-btn" class="chip-btn" type="button" title="設定即時代理 API 網址（GitHub Pages 選填）">
-          資料來源：<span id="source-mode-label">偵測中</span>
-        </button>
-
         <button id="refresh-now-btn" class="primary-btn" type="button">
           立即更新
         </button>
@@ -143,35 +139,6 @@
           <!-- County cards rendered here -->
         </section>
       </main>
-    </div>
-  </div>
-
-  <div id="api-settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="api-modal-title">資料來源設定</h2>
-        <button type="button" id="api-modal-close-btn" class="card-close-btn" aria-label="關閉視窗">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="modal-desc">
-          線上版已預設連線至專屬的免費 <strong>Cloudflare Worker</strong> 即時代理（每 60 秒向中選會更新；若額度達上限將自動退回 GitHub 靜態快照）。
-          你也可以自訂其他代理 API 或本地後端網址：
-        </p>
-        <label class="modal-field">
-          <span>即時代理 API 網址（選填）</span>
-          <input
-            type="url"
-            id="api-base-url-input"
-            class="search-input"
-            placeholder="https://your-worker.your-name.workers.dev"
-          />
-        </label>
-        <p id="api-modal-status" class="modal-status"></p>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="api-clear-btn" class="chip-btn">清除並用預設來源</button>
-        <button type="button" id="api-save-btn" class="primary-btn">儲存並套用</button>
-      </div>
     </div>
   </div>
 

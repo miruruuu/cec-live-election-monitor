@@ -219,11 +219,11 @@ async function fetchText(url) {
   return res.text();
 }
 
-async function fetchCounty(code, { force = false, includeOutline = true }) {
+async function fetchCounty(code, { includeOutline = true }) {
   const county = COUNTY_MAP.get(code);
   const key = `${code}:${includeOutline ? '1' : '0'}`;
   const cached = memoryCache.get(key);
-  if (!force && cached && Date.now() - cached.ts < CACHE_TTL_MS) {
+  if (cached && Date.now() - cached.ts < CACHE_TTL_MS) {
     return { ...cached.data, cached: true };
   }
   const file = `${code}000000000000.html`;
@@ -300,7 +300,6 @@ export default {
           .map((s) => s.trim())
           .filter((c) => COUNTY_MAP.has(c))
       )];
-      const force = url.searchParams.get('force') === '1';
       const includeOutline = url.searchParams.get('outline') !== '0';
 
       const results = new Array(codes.length);
@@ -308,7 +307,7 @@ export default {
       async function worker() {
         while (cursor < codes.length) {
           const i = cursor++;
-          results[i] = await fetchCounty(codes[i], { force, includeOutline });
+          results[i] = await fetchCounty(codes[i], { includeOutline });
         }
       }
       await Promise.all(

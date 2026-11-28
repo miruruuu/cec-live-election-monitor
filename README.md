@@ -22,9 +22,9 @@ PORT=8080 HOST=0.0.0.0 npm start
 
 1. **GitHub Pages（開箱即用，約每 5 分鐘更新）**：
    - 本專案內含 [deploy-pages.yml](.github/workflows/deploy-pages.yml)，每次推送至 `main` 或每 5 分鐘排程會自動抓取最新開票快照並部署 `public/` 至 GitHub Pages。
-2. **選配 Cloudflare Worker 免費版（維持嚴格每 60 秒即時爬取）**：
-   - 至 Cloudflare Dashboard 建立一個免費 Worker，貼入 `cloudflare/worker.js` 並部署。
-   - 在 GitHub Pages 網頁右上角點擊「**資料來源**」，貼上 Worker 網址並儲存，即可切換為每 60 秒即時爬取。
+2. **Cloudflare Worker 免費版（維持每 60 秒即時爬取）**：
+   - 線上版已預設連線至專屬 Cloudflare Worker（限制僅允許本 GitHub Pages 網域呼叫，且內建 45 秒快取與前端 15 秒手動更新冷卻；若超過免費額度會自動退回 GitHub 靜態快照）。
+   - 若自行 Fork 部署，可將 `cloudflare/worker.js` 部署至自己的 Cloudflare Workers 並修改 `public/app.js` 中的 `DEFAULT_WORKER_URL`。
 
 ## 執行測試
 

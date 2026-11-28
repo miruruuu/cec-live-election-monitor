@@ -197,11 +197,16 @@ test('static snapshot files exist with all 22 counties', async () => {
   assert.ok(latestData.fetchedAt);
 });
 
-test('frontend defaults to Cloudflare Worker and worker restricts CORS origins', async () => {
+test('frontend defaults to Cloudflare Worker, removes source button, and worker enforces strict cache + CORS', async () => {
+  const html = await fs.readFile(path.join(__dirname, '../public/index.html'), 'utf8');
   const appJs = await fs.readFile(path.join(__dirname, '../public/app.js'), 'utf8');
   const workerJs = await fs.readFile(path.join(__dirname, '../cloudflare/worker.js'), 'utf8');
 
+  assert.ok(!html.includes('api-settings-btn'));
+  assert.ok(!html.includes('api-settings-modal'));
   assert.ok(appJs.includes("const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev'"));
+  assert.ok(appJs.includes('MANUAL_REFRESH_COOLDOWN_SEC'));
   assert.ok(workerJs.includes("'https://miruruuu.github.io'"));
   assert.ok(!workerJs.includes("'Access-Control-Allow-Origin': '*'"));
+  assert.ok(!workerJs.includes("url.searchParams.get('force')"));
 });

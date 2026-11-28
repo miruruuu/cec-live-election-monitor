@@ -1,5 +1,6 @@
 const STORAGE_KEY = 'cec_monitor_prefs_v1';
 const REFRESH_SECONDS = 60;
+const MANUAL_REFRESH_COOLDOWN_SEC = 15;
 const SIX_MUNICIPALITIES = ['63000', '65000', '68000', '66000', '67000', '64000'];
 const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev';
 
@@ -21,6 +22,7 @@ const state = {
   searchQuery: '',
   autoRefresh: true,
   countdown: REFRESH_SECONDS,
+  manualCooldown: 0,
   isFetching: false,
   columns: 'auto',
   sortBy: 'default',
@@ -28,8 +30,7 @@ const state = {
   columnMenuOpen: false,
   showOutline: true,
   sidebarCollapsed: false,
-  apiBaseUrl: '',
-  sourceMode: 'local' // 'local' | 'worker' | 'custom' | 'static'
+  sourceMode: 'local' // 'local' | 'worker' | 'static'
 };
 
 const els = {
@@ -43,14 +44,6 @@ const els = {
   autoRefreshToggle: document.getElementById('auto-refresh-toggle'),
   countdownText: document.getElementById('countdown-text'),
   liveDot: document.getElementById('live-dot'),
-  apiSettingsBtn: document.getElementById('api-settings-btn'),
-  sourceModeLabel: document.getElementById('source-mode-label'),
-  apiSettingsModal: document.getElementById('api-settings-modal'),
-  apiModalCloseBtn: document.getElementById('api-modal-close-btn'),
-  apiBaseUrlInput: document.getElementById('api-base-url-input'),
-  apiModalStatus: document.getElementById('api-modal-status'),
-  apiClearBtn: document.getElementById('api-clear-btn'),
-  apiSaveBtn: document.getElementById('api-save-btn'),
   refreshNowBtn: document.getElementById('refresh-now-btn'),
   columnsSelect: document.getElementById('columns-select'),
   sortSelect: document.getElementById('sort-select'),
@@ -85,7 +78,6 @@ function loadPrefs() {
     if (typeof prefs.showOutline === 'boolean') state.showOutline = prefs.showOutline;
     if (typeof prefs.autoRefresh === 'boolean') state.autoRefresh = prefs.autoRefresh;
     if (typeof prefs.sidebarCollapsed === 'boolean') state.sidebarCollapsed = prefs.sidebarCollapsed;
-    if (typeof prefs.apiBaseUrl === 'string') state.apiBaseUrl = prefs.apiBaseUrl.trim().replace(/\/+$/, '');
   } catch {
     // Ignore invalid stored preferences
   }
@@ -102,8 +94,7 @@ function savePrefs() {
         visibleColumns: state.visibleColumns,
         showOutline: state.showOutline,
         autoRefresh: state.autoRefresh,
-        sidebarCollapsed: state.sidebarCollapsed,
-        apiBaseUrl: state.apiBaseUrl
+        sidebarCollapsed: state.sidebarCollapsed
       })
     );
   } catch {
@@ -158,11 +149,20 @@ function updateControlsUI() {
   els.summarySelected.textContent = `已選 ${count} 個縣市`;
   els.countdownText.textContent = state.autoRefresh ? `${state.countdown}s` : '暫停';
   els.liveDot.classList.toggle('paused', !state.autoRefresh);
-  els.sourceModeLabel.textContent = (state.sourceMode === 'custom' || state.sourceMode === 'worker')
-    ? 'Worker 即時'
-    : state.sourceMode === 'static'
-      ? 'GitHub 快照'
-      : '本地即時';
+  updateRefreshButtonUI();
+}
+
+function updateRefreshButtonUI() {
+  if (state.isFetching) {
+    els.refreshNowBtn.disabled = true;
+    els.refreshNowBtn.textContent = '更新中...';
+  } else if (state.manualCooldown > 0) {
+    els.refreshNowBtn.disabled = true;
+    els.refreshNowBtn.textContent = `請稍候 (${state.manualCooldown}s)`;
+  } else {
+    els.refreshNowBtn.disabled = false;
+    els.refreshNowBtn.textContent = '立即更新';
+  }
 }
 
 function normalizeTaiwanChars(str) {
@@ -382,7 +382,7 @@ function renderCards() {
     .join('');
 }
 
-async function fetchLatestResults({ force = false } = {}) {
+async function fetchLatestResults({ force = false, manual = false } = {}) {
   const codes = getOrderedSelectedCodes();
   if (codes.length === 0) {
     renderCards();
@@ -390,8 +390,10 @@ async function fetchLatestResults({ force = false } = {}) {
   }
 
   state.isFetching = true;
-  els.refreshNowBtn.disabled = true;
-  els.refreshNowBtn.textContent = '更新中...';
+  if (manual) {
+    state.manualCooldown = MANUAL_REFRESH_COOLDOWN_SEC;
+  }
+  updateRefreshButtonUI();
 
   try {
     let payload;
@@ -409,12 +411,10 @@ async function fetchLatestResults({ force = false } = {}) {
         counties: codes.join(','),
         outline: state.showOutline ? '1' : '0'
       });
-      if (force) params.set('force', '1');
-      const base = state.sourceMode === 'custom'
-        ? state.apiBaseUrl
-        : state.sourceMode === 'worker'
-          ? DEFAULT_WORKER_URL
-          : '.';
+      if (force && state.sourceMode === 'local') {
+        params.set('force', '1');
+      }
+      const base = state.sourceMode === 'worker' ? DEFAULT_WORKER_URL : '.';
       try {
         const res = await fetch(`${base}/api/results?${params.toString()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -457,8 +457,6 @@ async function fetchLatestResults({ force = false } = {}) {
     els.lastSyncText.textContent = `同步失敗：${err.message}`;
   } finally {
     state.isFetching = false;
-    els.refreshNowBtn.disabled = false;
-    els.refreshNowBtn.textContent = '立即更新';
     state.countdown = REFRESH_SECONDS;
     updateControlsUI();
     renderCards();
@@ -601,63 +599,17 @@ function bindEvents() {
   });
 
   els.refreshNowBtn.addEventListener('click', () => {
-    fetchLatestResults({ force: true });
-  });
-
-  function openApiModal() {
-    els.apiBaseUrlInput.value = state.apiBaseUrl;
-    els.apiModalStatus.textContent = '';
-    els.apiSettingsModal.classList.remove('hidden');
-  }
-
-  function closeApiModal() {
-    els.apiSettingsModal.classList.add('hidden');
-  }
-
-  els.apiSettingsBtn.addEventListener('click', openApiModal);
-  els.apiModalCloseBtn.addEventListener('click', closeApiModal);
-  els.apiSettingsModal.addEventListener('click', (e) => {
-    if (e.target === els.apiSettingsModal) closeApiModal();
-  });
-
-  els.apiSaveBtn.addEventListener('click', async () => {
-    const url = els.apiBaseUrlInput.value.trim().replace(/\/+$/, '');
-    if (!url) {
-      state.apiBaseUrl = '';
-      savePrefs();
-      await loadMetadata();
-      closeApiModal();
-      await fetchLatestResults({ force: true });
-      return;
-    }
-    try {
-      els.apiModalStatus.textContent = '正在連線測試...';
-      const testRes = await fetch(`${url}/api/counties`, { cache: 'no-store' });
-      if (!testRes.ok) throw new Error(`HTTP ${testRes.status}`);
-      const data = await testRes.json();
-      if (!Array.isArray(data.counties)) throw new Error('回應格式不符');
-      state.apiBaseUrl = url;
-      state.sourceMode = 'custom';
-      savePrefs();
-      closeApiModal();
-      await fetchLatestResults({ force: true });
-    } catch (err) {
-      els.apiModalStatus.textContent = `連線失敗：${err.message}`;
-    }
-  });
-
-  els.apiClearBtn.addEventListener('click', async () => {
-    state.apiBaseUrl = '';
-    els.apiBaseUrlInput.value = '';
-    savePrefs();
-    await loadMetadata();
-    closeApiModal();
-    await fetchLatestResults({ force: true });
+    if (state.manualCooldown > 0 || state.isFetching) return;
+    fetchLatestResults({ force: true, manual: true });
   });
 }
 
 function startPollingLoop() {
   setInterval(() => {
+    if (state.manualCooldown > 0) {
+      state.manualCooldown -= 1;
+      updateRefreshButtonUI();
+    }
     if (!state.autoRefresh || state.isFetching || state.selected.size === 0) return;
     state.countdown -= 1;
     if (state.countdown <= 0) {
@@ -669,18 +621,6 @@ function startPollingLoop() {
 }
 
 async function loadMetadata() {
-  if (state.apiBaseUrl) {
-    try {
-      const res = await fetch(`${state.apiBaseUrl}/api/counties`, { cache: 'no-store' });
-      if (res.ok) {
-        state.sourceMode = 'custom';
-        return res.json();
-      }
-    } catch {
-      // Fall through to local/default worker/static probe
-    }
-  }
-
   const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
   if (isLocalHost) {
     try {
@@ -714,10 +654,6 @@ async function loadMetadata() {
 
 async function init() {
   loadPrefs();
-  const urlApi = new URLSearchParams(location.search).get('api');
-  if (urlApi) {
-    state.apiBaseUrl = urlApi.trim().replace(/\/+$/, '');
-  }
   bindEvents();
 
   const data = await loadMetadata();
