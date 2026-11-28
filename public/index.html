@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>115年地方公職人員選舉｜中選會即時開票監控儀表板</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="toggle-sidebar-btn" class="icon-btn" type="button" title="收合/展開縣市選擇欄" aria-label="收合或展開縣市選擇欄">
+          ☰
+        </button>
+        <div>
+          <h1>115年地方公職人員選舉 · 即時開票監控</h1>
+          <p class="subtitle">
+            資料來源：<a href="https://vote.cec.gov.tw/home/zh-TW" target="_blank" rel="noopener noreferrer">中央選舉委員會計票資訊查詢網站</a>
+            <span class="dot">·</span>
+            <span id="summary-selected">已選 0 個縣市</span>
+            <span class="dot">·</span>
+            <span id="last-sync-text">尚未同步</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="poll-pill" id="poll-status-pill">
+          <span class="live-dot" id="live-dot"></span>
+          <label class="switch-label">
+            <input type="checkbox" id="auto-refresh-toggle" checked />
+            <span>每分鐘自動更新</span>
+          </label>
+          <span class="countdown" id="countdown-text">60s</span>
+        </div>
+
+        <button id="api-settings-btn" class="chip-btn" type="button" title="設定即時代理 API 網址（GitHub Pages 選填）">
+          資料來源：<span id="source-mode-label">偵測中</span>
+        </button>
+
+        <button id="refresh-now-btn" class="primary-btn" type="button">
+          立即更新
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title-row">
+            <h2>顯示縣市勾選</h2>
+            <span class="badge" id="selected-count-badge">0 / 22</span>
+          </div>
+
+          <input
+            type="search"
+            id="county-search"
+            class="search-input"
+            placeholder="搜尋縣市（例：台北、高雄）"
+            aria-label="搜尋縣市"
+          />
+
+          <div class="quick-actions">
+            <button type="button" class="chip-btn" id="btn-select-six">僅六都</button>
+            <button type="button" class="chip-btn" id="btn-select-all">全選</button>
+            <button type="button" class="chip-btn" id="btn-clear-all">全清</button>
+          </div>
+        </div>
+
+        <div class="county-groups" id="county-groups" role="group" aria-label="縣市清單">
+          <!-- Populated dynamically -->
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label for="columns-select">螢幕欄數</label>
+            <select id="columns-select">
+              <option value="auto">自動排版</option>
+              <option value="1">1 欄</option>
+              <option value="2">2 欄</option>
+              <option value="3">3 欄</option>
+              <option value="4">4 欄</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group">
+            <label for="sort-select">卡片排序</label>
+            <select id="sort-select">
+              <option value="default">預設區域順序</option>
+              <option value="progress-desc">開票進度（高→低）</option>
+              <option value="progress-asc">開票進度（低→高）</option>
+              <option value="margin-asc">戰況膠著度（差距小→大）</option>
+            </select>
+          </div>
+
+          <div class="toolbar-group column-picker" id="column-picker">
+            <span class="toolbar-label">欄位</span>
+            <button
+              type="button"
+              id="column-picker-btn"
+              class="chip-btn column-picker-btn"
+              aria-expanded="false"
+              aria-haspopup="true"
+              aria-controls="column-picker-menu"
+            >
+              顯示/隱藏 <span id="column-count-badge" class="inline-count">6/6</span>
+            </button>
+            <div id="column-picker-menu" class="column-picker-menu hidden" role="dialog" aria-label="欄位顯示設定">
+              <div class="column-picker-list" id="column-picker-list">
+                <label class="column-option"><input type="checkbox" data-col-key="number" checked /><span>號次</span></label>
+                <label class="column-option"><input type="checkbox" data-col-key="name" checked /><span>姓名</span></label>
+                <label class="column-option"><input type="checkbox" data-col-key="gender" checked /><span>性別</span></label>
+                <label class="column-option"><input type="checkbox" data-col-key="votes" checked /><span>得票數</span></label>
+                <label class="column-option"><input type="checkbox" data-col-key="voteRate" checked /><span>得票率%</span></label>
+                <label class="column-option"><input type="checkbox" data-col-key="party" checked /><span>推薦之政黨</span></label>
+              </div>
+              <div class="column-picker-footer">
+                <button type="button" id="column-reset-btn" class="chip-btn column-reset-btn">重設</button>
+              </div>
+            </div>
+          </div>
+
+          <label class="toggle-chip">
+            <input type="checkbox" id="outline-toggle" checked />
+            <span>顯示投票率概況</span>
+          </label>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon">🗳️</div>
+          <h3>尚未勾選任何縣市</h3>
+          <p>請從左側勾選想在螢幕上同時監控的縣市，或點擊下方快速選取。</p>
+          <div class="empty-actions">
+            <button type="button" class="primary-btn" id="empty-select-six">顯示六都開票</button>
+            <button type="button" class="chip-btn" id="empty-select-all">顯示全部 22 縣市</button>
+          </div>
+        </div>
+
+        <section id="cards-grid" class="cards-grid" aria-live="polite">
+          <!-- County cards rendered here -->
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="api-settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="api-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="api-modal-title">資料來源設定</h2>
+        <button type="button" id="api-modal-close-btn" class="card-close-btn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          若在 <strong>GitHub Pages</strong> 開啟本頁，預設會讀取 GitHub Actions 定時產出的靜態開票快照（約每 5 分鐘更新）。
+          若想恢復<strong>每 60 秒即時爬取中選會</strong>，可免費部署專案內的 <code>cloudflare/worker.js</code> 到 Cloudflare Workers，並將網址貼於下方：
+        </p>
+        <label class="modal-field">
+          <span>即時代理 API 網址（選填）</span>
+          <input
+            type="url"
+            id="api-base-url-input"
+            class="search-input"
+            placeholder="https://your-worker.your-name.workers.dev"
+          />
+        </label>
+        <p id="api-modal-status" class="modal-status"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="api-clear-btn" class="chip-btn">清除並用預設來源</button>
+        <button type="button" id="api-save-btn" class="primary-btn">儲存並套用</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

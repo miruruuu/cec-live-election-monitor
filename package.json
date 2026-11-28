@@ -1,0 +1,13 @@
+{
+  "name": "cec-live-election-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "每分鐘自動爬取中選會即時開票結果並可自訂勾選顯示縣市的儀表板",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

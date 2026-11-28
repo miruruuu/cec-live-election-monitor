@@ -1,0 +1,1388 @@
+{
+  "fetchedAt": "2026-11-28T10:24:20.759Z",
+  "count": 22,
+  "counties": [
+    {
+      "code": "63000",
+      "name": "臺北市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/63000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.664Z",
+      "cached": false,
+      "error": null,
+      "title": "臺北市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 295,
+      "totalStations": 1790,
+      "progressPct": 16.5,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 213903,
+      "candidates": [
+        {
+          "number": 5,
+          "name": "蔣萬安",
+          "gender": "男",
+          "votes": 114252,
+          "voteRate": 53.41,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "沈伯洋",
+          "gender": "男",
+          "votes": 98427,
+          "voteRate": 46.01,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 6,
+          "name": "唐新民",
+          "gender": "男",
+          "votes": 428,
+          "voteRate": 0.2,
+          "party": "三勢團結促進聯盟",
+          "partyColor": "other",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "郭璽",
+          "gender": "男",
+          "votes": 411,
+          "voteRate": 0.19,
+          "party": "台灣麻將最大黨",
+          "partyColor": "other",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "蕭文乾",
+          "gender": "男",
+          "votes": 254,
+          "voteRate": 0.12,
+          "party": "臺灣SoR無法黨",
+          "partyColor": "other",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "林志成",
+          "gender": "男",
+          "votes": 131,
+          "voteRate": 0.06,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 300876,
+        "ballotsCast": 215538,
+        "validVotes": 213903,
+        "invalidVotes": 1635,
+        "turnoutRate": 71.64
+      }
+    },
+    {
+      "code": "65000",
+      "name": "新北市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/65000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.667Z",
+      "cached": false,
+      "error": null,
+      "title": "新北市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 413,
+      "totalStations": 2728,
+      "progressPct": 15.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 236045,
+      "candidates": [
+        {
+          "number": 3,
+          "name": "李四川",
+          "gender": "男",
+          "votes": 118231,
+          "voteRate": 50.09,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "蘇巧慧",
+          "gender": "女",
+          "votes": 116424,
+          "voteRate": 49.32,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "蘇輝湟",
+          "gender": "男",
+          "votes": 1390,
+          "voteRate": 0.59,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 384157,
+        "ballotsCast": 238473,
+        "validVotes": 236045,
+        "invalidVotes": 2428,
+        "turnoutRate": 62.08
+      }
+    },
+    {
+      "code": "68000",
+      "name": "桃園市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/68000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.668Z",
+      "cached": false,
+      "error": null,
+      "title": "桃園市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 226,
+      "totalStations": 1479,
+      "progressPct": 15.3,
+      "updatedAt": "11/28 18:22",
+      "totalCandidateVotes": 159377,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "張善政",
+          "gender": "男",
+          "votes": 88935,
+          "voteRate": 55.8,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "黃世杰",
+          "gender": "男",
+          "votes": 70442,
+          "voteRate": 44.2,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 285975,
+        "ballotsCast": 166970,
+        "validVotes": 165259,
+        "invalidVotes": 1711,
+        "turnoutRate": 58.39
+      }
+    },
+    {
+      "code": "66000",
+      "name": "臺中市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/66000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.670Z",
+      "cached": false,
+      "error": null,
+      "title": "臺中市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 315,
+      "totalStations": 1980,
+      "progressPct": 15.9,
+      "updatedAt": "11/28 18:22",
+      "totalCandidateVotes": 197121,
+      "candidates": [
+        {
+          "number": 3,
+          "name": "江啟臣",
+          "gender": "男",
+          "votes": 98046,
+          "voteRate": 49.74,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "何欣純",
+          "gender": "女",
+          "votes": 97118,
+          "voteRate": 49.27,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "洪麗華",
+          "gender": "女",
+          "votes": 1957,
+          "voteRate": 0.99,
+          "party": "司法正義黨",
+          "partyColor": "other",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 322373,
+        "ballotsCast": 208674,
+        "validVotes": 206599,
+        "invalidVotes": 2075,
+        "turnoutRate": 64.73
+      }
+    },
+    {
+      "code": "67000",
+      "name": "臺南市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/67000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.672Z",
+      "cached": false,
+      "error": null,
+      "title": "臺南市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 521,
+      "totalStations": 1563,
+      "progressPct": 33.3,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 253459,
+      "candidates": [
+        {
+          "number": 3,
+          "name": "陳亭妃",
+          "gender": "女",
+          "votes": 135636,
+          "voteRate": 53.51,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "謝龍介",
+          "gender": "男",
+          "votes": 111271,
+          "voteRate": 43.9,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "葉人文",
+          "gender": "男",
+          "votes": 5240,
+          "voteRate": 2.07,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "蕭燐洪",
+          "gender": "男",
+          "votes": 1312,
+          "voteRate": 0.52,
+          "party": "臺灣SoR無法黨",
+          "partyColor": "other",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 405145,
+        "ballotsCast": 257177,
+        "validVotes": 253459,
+        "invalidVotes": 3718,
+        "turnoutRate": 63.48
+      }
+    },
+    {
+      "code": "64000",
+      "name": "高雄市",
+      "region": "六都",
+      "typeLabel": "直轄市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/64000000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.673Z",
+      "cached": false,
+      "error": null,
+      "title": "高雄市 直轄市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 649,
+      "totalStations": 2089,
+      "progressPct": 31.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 384099,
+      "candidates": [
+        {
+          "number": 5,
+          "name": "賴瑞隆",
+          "gender": "男",
+          "votes": 206731,
+          "voteRate": 53.82,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "柯志恩",
+          "gender": "女",
+          "votes": 172356,
+          "voteRate": 44.87,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "張靜",
+          "gender": "男",
+          "votes": 1900,
+          "voteRate": 0.49,
+          "party": "司法改革黨",
+          "partyColor": "other",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "洪方隆",
+          "gender": "男",
+          "votes": 1679,
+          "voteRate": 0.44,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "王肇民",
+          "gender": "男",
+          "votes": 1433,
+          "voteRate": 0.37,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 611757,
+        "ballotsCast": 389739,
+        "validVotes": 384099,
+        "invalidVotes": 5640,
+        "turnoutRate": 63.71
+      }
+    },
+    {
+      "code": "10017",
+      "name": "基隆市",
+      "region": "北部",
+      "typeLabel": "市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10017000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.688Z",
+      "cached": false,
+      "error": null,
+      "title": "基隆市 市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 46,
+      "totalStations": 288,
+      "progressPct": 16,
+      "updatedAt": "11/28 18:22",
+      "totalCandidateVotes": 21792,
+      "candidates": [
+        {
+          "number": 3,
+          "name": "謝國樑",
+          "gender": "男",
+          "votes": 10866,
+          "voteRate": 49.86,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "童子瑋",
+          "gender": "男",
+          "votes": 10682,
+          "voteRate": 49.02,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "魏造文",
+          "gender": "男",
+          "votes": 244,
+          "voteRate": 1.12,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 35553,
+        "ballotsCast": 22557,
+        "validVotes": 22311,
+        "invalidVotes": 246,
+        "turnoutRate": 63.45
+      }
+    },
+    {
+      "code": "10018",
+      "name": "新竹市",
+      "region": "北部",
+      "typeLabel": "市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10018000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.688Z",
+      "cached": false,
+      "error": null,
+      "title": "新竹市 市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 41,
+      "totalStations": 359,
+      "progressPct": 11.4,
+      "updatedAt": "11/28 18:22",
+      "totalCandidateVotes": 19238,
+      "candidates": [
+        {
+          "number": 1,
+          "name": "高虹安",
+          "gender": "女",
+          "votes": 10954,
+          "voteRate": 56.94,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "莊競程",
+          "gender": "男",
+          "votes": 7710,
+          "voteRate": 40.08,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "何志勇",
+          "gender": "男",
+          "votes": 574,
+          "voteRate": 2.98,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 33441,
+        "ballotsCast": 20837,
+        "validVotes": 20621,
+        "invalidVotes": 216,
+        "turnoutRate": 62.31
+      }
+    },
+    {
+      "code": "10004",
+      "name": "新竹縣",
+      "region": "北部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10004000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.697Z",
+      "cached": false,
+      "error": null,
+      "title": "新竹縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 15,
+      "totalStations": 492,
+      "progressPct": 3,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 4204,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "徐欣瑩",
+          "gender": "女",
+          "votes": 2073,
+          "voteRate": 49.31,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "鄭朝方",
+          "gender": "男",
+          "votes": 2054,
+          "voteRate": 48.86,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "朱定瑀",
+          "gender": "男",
+          "votes": 77,
+          "voteRate": 1.83,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 6265,
+        "ballotsCast": 4296,
+        "validVotes": 4204,
+        "invalidVotes": 92,
+        "turnoutRate": 68.57
+      }
+    },
+    {
+      "code": "10002",
+      "name": "宜蘭縣",
+      "region": "北部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10002000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.699Z",
+      "cached": false,
+      "error": null,
+      "title": "宜蘭縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 25,
+      "totalStations": 436,
+      "progressPct": 5.7,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 7535,
+      "candidates": [
+        {
+          "number": 1,
+          "name": "林國漳",
+          "gender": "男",
+          "votes": 3924,
+          "voteRate": 52.08,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "吳宗憲",
+          "gender": "男",
+          "votes": 3438,
+          "voteRate": 45.63,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 5,
+          "name": "楊鉯婷",
+          "gender": "女",
+          "votes": 91,
+          "voteRate": 1.21,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "陳宏毅",
+          "gender": "男",
+          "votes": 52,
+          "voteRate": 0.69,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "劉燦輝",
+          "gender": "男",
+          "votes": 30,
+          "voteRate": 0.4,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 11928,
+        "ballotsCast": 7668,
+        "validVotes": 7535,
+        "invalidVotes": 133,
+        "turnoutRate": 64.29
+      }
+    },
+    {
+      "code": "10005",
+      "name": "苗栗縣",
+      "region": "中部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10005000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.729Z",
+      "cached": false,
+      "error": null,
+      "title": "苗栗縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 58,
+      "totalStations": 508,
+      "progressPct": 11.4,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 20284,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "鍾東錦",
+          "gender": "男",
+          "votes": 12882,
+          "voteRate": 63.51,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "陳品安",
+          "gender": "女",
+          "votes": 7402,
+          "voteRate": 36.49,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 30609,
+        "ballotsCast": 20756,
+        "validVotes": 20284,
+        "invalidVotes": 472,
+        "turnoutRate": 67.81
+      }
+    },
+    {
+      "code": "10007",
+      "name": "彰化縣",
+      "region": "中部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10007000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.693Z",
+      "cached": false,
+      "error": null,
+      "title": "彰化縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 39,
+      "totalStations": 1087,
+      "progressPct": 3.6,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 14633,
+      "candidates": [
+        {
+          "number": 1,
+          "name": "陳素月",
+          "gender": "女",
+          "votes": 6903,
+          "voteRate": 47.17,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "魏平政",
+          "gender": "男",
+          "votes": 6086,
+          "voteRate": 41.59,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "邱建富",
+          "gender": "男",
+          "votes": 1436,
+          "voteRate": 9.81,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "陳重嘉",
+          "gender": "男",
+          "votes": 208,
+          "voteRate": 1.42,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 22884,
+        "ballotsCast": 15095,
+        "validVotes": 14633,
+        "invalidVotes": 462,
+        "turnoutRate": 65.96
+      }
+    },
+    {
+      "code": "10008",
+      "name": "南投縣",
+      "region": "中部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10008000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.706Z",
+      "cached": false,
+      "error": null,
+      "title": "南投縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 49,
+      "totalStations": 496,
+      "progressPct": 9.9,
+      "updatedAt": "11/28 18:22",
+      "totalCandidateVotes": 13949,
+      "candidates": [
+        {
+          "number": 1,
+          "name": "許淑華",
+          "gender": "女",
+          "votes": 9439,
+          "voteRate": 67.67,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "温世政",
+          "gender": "男",
+          "votes": 4510,
+          "voteRate": 32.33,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 20762,
+        "ballotsCast": 14558,
+        "validVotes": 14295,
+        "invalidVotes": 263,
+        "turnoutRate": 70.12
+      }
+    },
+    {
+      "code": "10009",
+      "name": "雲林縣",
+      "region": "中部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10009000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.707Z",
+      "cached": false,
+      "error": null,
+      "title": "雲林縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 55,
+      "totalStations": 638,
+      "progressPct": 8.6,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 18757,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "張嘉郡",
+          "gender": "女",
+          "votes": 9348,
+          "voteRate": 49.84,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "劉建國",
+          "gender": "男",
+          "votes": 9136,
+          "voteRate": 48.71,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "吳炳輝",
+          "gender": "男",
+          "votes": 153,
+          "voteRate": 0.82,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "林佳瑜",
+          "gender": "男",
+          "votes": 120,
+          "voteRate": 0.64,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 29432,
+        "ballotsCast": 19306,
+        "validVotes": 18757,
+        "invalidVotes": 549,
+        "turnoutRate": 65.6
+      }
+    },
+    {
+      "code": "10020",
+      "name": "嘉義市",
+      "region": "南部",
+      "typeLabel": "市長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10020000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.714Z",
+      "cached": false,
+      "error": null,
+      "title": "嘉義市 市長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 40,
+      "totalStations": 221,
+      "progressPct": 18.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 20970,
+      "candidates": [
+        {
+          "number": 4,
+          "name": "王美惠",
+          "gender": "女",
+          "votes": 11109,
+          "voteRate": 52.98,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "張啓楷",
+          "gender": "男",
+          "votes": 8945,
+          "voteRate": 42.66,
+          "party": "台灣民眾黨",
+          "partyColor": "tpp",
+          "elected": false
+        },
+        {
+          "number": 5,
+          "name": "黃宏成台灣阿成世界偉人財神總統",
+          "gender": "男",
+          "votes": 482,
+          "voteRate": 2.3,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "陳愷璜",
+          "gender": "男",
+          "votes": 377,
+          "voteRate": 1.8,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "王義成",
+          "gender": "男",
+          "votes": 57,
+          "voteRate": 0.27,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 35415,
+        "ballotsCast": 21344,
+        "validVotes": 20970,
+        "invalidVotes": 374,
+        "turnoutRate": 60.27
+      }
+    },
+    {
+      "code": "10010",
+      "name": "嘉義縣",
+      "region": "南部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10010000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.724Z",
+      "cached": false,
+      "error": null,
+      "title": "嘉義縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 87,
+      "totalStations": 540,
+      "progressPct": 16.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 22698,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "蔡易餘",
+          "gender": "男",
+          "votes": 12814,
+          "voteRate": 56.45,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "吳品叡",
+          "gender": "女",
+          "votes": 9884,
+          "voteRate": 43.55,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 35888,
+        "ballotsCast": 23499,
+        "validVotes": 22698,
+        "invalidVotes": 801,
+        "turnoutRate": 65.48
+      }
+    },
+    {
+      "code": "10013",
+      "name": "屏東縣",
+      "region": "南部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10013000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.725Z",
+      "cached": false,
+      "error": null,
+      "title": "屏東縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 34,
+      "totalStations": 740,
+      "progressPct": 4.6,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 12738,
+      "candidates": [
+        {
+          "number": 2,
+          "name": "周春米",
+          "gender": "女",
+          "votes": 7791,
+          "voteRate": 61.16,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "蘇清泉",
+          "gender": "男",
+          "votes": 4947,
+          "voteRate": 38.84,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 18386,
+        "ballotsCast": 13092,
+        "validVotes": 12738,
+        "invalidVotes": 354,
+        "turnoutRate": 71.21
+      }
+    },
+    {
+      "code": "10015",
+      "name": "花蓮縣",
+      "region": "東部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10015000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.759Z",
+      "cached": false,
+      "error": null,
+      "title": "花蓮縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 28,
+      "totalStations": 344,
+      "progressPct": 8.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 6322,
+      "candidates": [
+        {
+          "number": 3,
+          "name": "游淑貞",
+          "gender": "女",
+          "votes": 2753,
+          "voteRate": 43.55,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "張峻",
+          "gender": "男",
+          "votes": 2285,
+          "voteRate": 36.14,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "魏嘉賢",
+          "gender": "男",
+          "votes": 1258,
+          "voteRate": 19.9,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "羅佩秦",
+          "gender": "男",
+          "votes": 26,
+          "voteRate": 0.41,
+          "party": "台灣工黨",
+          "partyColor": "other",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 10009,
+        "ballotsCast": 6435,
+        "validVotes": 6322,
+        "invalidVotes": 113,
+        "turnoutRate": 64.29
+      }
+    },
+    {
+      "code": "10014",
+      "name": "臺東縣",
+      "region": "東部",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10014000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.728Z",
+      "cached": false,
+      "error": null,
+      "title": "臺東縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 17,
+      "totalStations": 236,
+      "progressPct": 7.2,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 4335,
+      "candidates": [
+        {
+          "number": 4,
+          "name": "吳秀華",
+          "gender": "女",
+          "votes": 2683,
+          "voteRate": 61.89,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "陳瑩",
+          "gender": "女",
+          "votes": 1561,
+          "voteRate": 36.01,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "王志偉",
+          "gender": "男",
+          "votes": 47,
+          "voteRate": 1.08,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "李吳穎智",
+          "gender": "男",
+          "votes": 44,
+          "voteRate": 1.01,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 7191,
+        "ballotsCast": 4434,
+        "validVotes": 4335,
+        "invalidVotes": 99,
+        "turnoutRate": 61.66
+      }
+    },
+    {
+      "code": "10016",
+      "name": "澎湖縣",
+      "region": "離島",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/10016000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.730Z",
+      "cached": false,
+      "error": null,
+      "title": "澎湖縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 40,
+      "totalStations": 121,
+      "progressPct": 33.1,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 8294,
+      "candidates": [
+        {
+          "number": 5,
+          "name": "陳振中",
+          "gender": "男",
+          "votes": 3474,
+          "voteRate": 41.89,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "吳淑瑾",
+          "gender": "女",
+          "votes": 2745,
+          "voteRate": 33.1,
+          "party": "民主進步黨",
+          "partyColor": "dpp",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "葉竹林",
+          "gender": "男",
+          "votes": 1502,
+          "voteRate": 18.11,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "許智富",
+          "gender": "男",
+          "votes": 378,
+          "voteRate": 4.56,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "周倪安",
+          "gender": "女",
+          "votes": 119,
+          "voteRate": 1.43,
+          "party": "台聯黨",
+          "partyColor": "other",
+          "elected": false
+        },
+        {
+          "number": 6,
+          "name": "陳盡川",
+          "gender": "男",
+          "votes": 76,
+          "voteRate": 0.92,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 15690,
+        "ballotsCast": 8478,
+        "validVotes": 8294,
+        "invalidVotes": 184,
+        "turnoutRate": 54.03
+      }
+    },
+    {
+      "code": "09020",
+      "name": "金門縣",
+      "region": "離島",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09020000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.744Z",
+      "cached": false,
+      "error": null,
+      "title": "金門縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 33,
+      "totalStations": 101,
+      "progressPct": 32.7,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 12081,
+      "candidates": [
+        {
+          "number": 5,
+          "name": "陳玉珍",
+          "gender": "女",
+          "votes": 7731,
+          "voteRate": 63.99,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "李文良",
+          "gender": "男",
+          "votes": 3461,
+          "voteRate": 28.65,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 1,
+          "name": "張國威",
+          "gender": "男",
+          "votes": 316,
+          "voteRate": 2.62,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 6,
+          "name": "梁文韜",
+          "gender": "男",
+          "votes": 202,
+          "voteRate": 1.67,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 7,
+          "name": "黃世團",
+          "gender": "男",
+          "votes": 175,
+          "voteRate": 1.45,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 3,
+          "name": "洪和成",
+          "gender": "男",
+          "votes": 147,
+          "voteRate": 1.22,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        },
+        {
+          "number": 4,
+          "name": "張火木",
+          "gender": "男",
+          "votes": 49,
+          "voteRate": 0.41,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 33708,
+        "ballotsCast": 12478,
+        "validVotes": 12081,
+        "invalidVotes": 397,
+        "turnoutRate": 37.02
+      }
+    },
+    {
+      "code": "09007",
+      "name": "連江縣",
+      "region": "離島",
+      "typeLabel": "縣長",
+      "sourceUrl": "https://vote.cec.gov.tw/2026-local/zh-TW/TC/09007000000000000.html",
+      "fetchedAt": "2026-11-28T10:24:20.745Z",
+      "cached": false,
+      "error": null,
+      "title": "連江縣 縣長選舉 候選人得票數",
+      "seats": 1,
+      "reportedStations": 0,
+      "totalStations": 12,
+      "progressPct": 0,
+      "updatedAt": "11/28 18:23",
+      "totalCandidateVotes": 0,
+      "candidates": [
+        {
+          "number": 1,
+          "name": "王忠銘",
+          "gender": "男",
+          "votes": 0,
+          "voteRate": 0,
+          "party": "中國國民黨",
+          "partyColor": "kmt",
+          "elected": false
+        },
+        {
+          "number": 2,
+          "name": "曹爾元",
+          "gender": "男",
+          "votes": 0,
+          "voteRate": 0,
+          "party": "無黨籍及未經政黨推薦",
+          "partyColor": "ind",
+          "elected": false
+        }
+      ],
+      "outline": {
+        "electors": 0,
+        "ballotsCast": 0,
+        "validVotes": 0,
+        "invalidVotes": 0,
+        "turnoutRate": 0
+      }
+    }
+  ]
+}
