@@ -37,21 +37,35 @@ const REGION_ORDER = ['六都', '北部', '中部', '南部', '東部', '離島'
 const COUNTY_MAP = new Map(COUNTIES.map((c) => [c.code, c]));
 const memoryCache = new Map();
 
-function corsHeaders() {
-  return {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Cache-Control': 'no-store'
-  };
+const ALLOWED_ORIGINS = new Set([
+  'https://miruruuu.github.io',
+  'http://127.0.0.1:3000',
+  'http://localhost:3000'
+]);
+
+function isOriginAllowed(origin) {
+  return Boolean(origin && ALLOWED_ORIGINS.has(origin));
 }
 
-function jsonResponse(data, status = 200) {
+function corsHeaders(origin) {
+  const headers = {
+    'Access-Control-Allow-Methods': 'GET, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+    'Cache-Control': 'no-store',
+    Vary: 'Origin'
+  };
+  if (isOriginAllowed(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin;
+  }
+  return headers;
+}
+
+function jsonResponse(data, status = 200, origin = '') {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      ...corsHeaders()
+      ...corsHeaders(origin)
     }
   });
 }
@@ -262,16 +276,21 @@ async function fetchCounty(code, { force = false, includeOutline = true }) {
 
 export default {
   async fetch(request) {
+    const origin = request.headers.get('Origin') || '';
+    if (origin && !isOriginAllowed(origin)) {
+      return jsonResponse({ error: 'Origin not allowed' }, 403, origin);
+    }
+
     if (request.method === 'OPTIONS') {
-      return new Response(null, { status: 204, headers: corsHeaders() });
+      return new Response(null, { status: 204, headers: corsHeaders(origin) });
     }
     if (request.method !== 'GET') {
-      return jsonResponse({ error: 'Method Not Allowed' }, 405);
+      return jsonResponse({ error: 'Method Not Allowed' }, 405, origin);
     }
 
     const url = new URL(request.url);
     if (url.pathname === '/api/counties') {
-      return jsonResponse({ counties: COUNTIES, regions: REGION_ORDER });
+      return jsonResponse({ counties: COUNTIES, regions: REGION_ORDER }, 200, origin);
     }
 
     if (url.pathname === '/api/results') {
@@ -300,9 +319,9 @@ export default {
         fetchedAt: new Date().toISOString(),
         count: results.length,
         counties: results
-      });
+      }, 200, origin);
     }
 
-    return jsonResponse({ status: 'ok', endpoints: ['/api/counties', '/api/results?counties=63000'] });
+    return jsonResponse({ status: 'ok', endpoints: ['/api/counties', '/api/results?counties=63000'] }, 200, origin);
   }
 };

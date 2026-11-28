@@ -154,8 +154,8 @@
       </div>
       <div class="modal-body">
         <p class="modal-desc">
-          若在 <strong>GitHub Pages</strong> 開啟本頁，預設會讀取 GitHub Actions 定時產出的靜態開票快照（約每 5 分鐘更新）。
-          若想恢復<strong>每 60 秒即時爬取中選會</strong>，可免費部署專案內的 <code>cloudflare/worker.js</code> 到 Cloudflare Workers，並將網址貼於下方：
+          線上版已預設連線至專屬的免費 <strong>Cloudflare Worker</strong> 即時代理（每 60 秒向中選會更新；若額度達上限將自動退回 GitHub 靜態快照）。
+          你也可以自訂其他代理 API 或本地後端網址：
         </p>
         <label class="modal-field">
           <span>即時代理 API 網址（選填）</span>

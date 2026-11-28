@@ -1,6 +1,7 @@
 const STORAGE_KEY = 'cec_monitor_prefs_v1';
 const REFRESH_SECONDS = 60;
 const SIX_MUNICIPALITIES = ['63000', '65000', '68000', '66000', '67000', '64000'];
+const DEFAULT_WORKER_URL = 'https://cec-election-proxy.miruru8487.workers.dev';
 
 const DEFAULT_VISIBLE_COLUMNS = {
   number: true,
@@ -28,7 +29,7 @@ const state = {
   showOutline: true,
   sidebarCollapsed: false,
   apiBaseUrl: '',
-  sourceMode: 'local' // 'local' | 'custom' | 'static'
+  sourceMode: 'local' // 'local' | 'worker' | 'custom' | 'static'
 };
 
 const els = {
@@ -157,7 +158,7 @@ function updateControlsUI() {
   els.summarySelected.textContent = `已選 ${count} 個縣市`;
   els.countdownText.textContent = state.autoRefresh ? `${state.countdown}s` : '暫停';
   els.liveDot.classList.toggle('paused', !state.autoRefresh);
-  els.sourceModeLabel.textContent = state.sourceMode === 'custom'
+  els.sourceModeLabel.textContent = (state.sourceMode === 'custom' || state.sourceMode === 'worker')
     ? 'Worker 即時'
     : state.sourceMode === 'static'
       ? 'GitHub 快照'
@@ -409,10 +410,30 @@ async function fetchLatestResults({ force = false } = {}) {
         outline: state.showOutline ? '1' : '0'
       });
       if (force) params.set('force', '1');
-      const base = state.sourceMode === 'custom' ? state.apiBaseUrl : '.';
-      const res = await fetch(`${base}/api/results?${params.toString()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      payload = await res.json();
+      const base = state.sourceMode === 'custom'
+        ? state.apiBaseUrl
+        : state.sourceMode === 'worker'
+          ? DEFAULT_WORKER_URL
+          : '.';
+      try {
+        const res = await fetch(`${base}/api/results?${params.toString()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        payload = await res.json();
+      } catch (workerErr) {
+        if (state.sourceMode === 'worker') {
+          const fallbackRes = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!fallbackRes.ok) throw workerErr;
+          const snapshot = await fallbackRes.json();
+          const wanted = new Set(codes);
+          state.sourceMode = 'static';
+          payload = {
+            fetchedAt: snapshot.fetchedAt,
+            counties: (snapshot.counties || []).filter((c) => wanted.has(c.code))
+          };
+        } else {
+          throw workerErr;
+        }
+      }
     }
 
     let hasError = false;
@@ -656,19 +677,34 @@ async function loadMetadata() {
         return res.json();
       }
     } catch {
-      // Fall through to local/static probe
+      // Fall through to local/default worker/static probe
     }
   }
 
-  try {
-    const res = await fetch('./api/counties', { cache: 'no-store' });
-    const ct = res.headers.get('content-type') || '';
-    if (res.ok && ct.includes('application/json')) {
-      state.sourceMode = 'local';
-      return res.json();
+  const isLocalHost = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+  if (isLocalHost) {
+    try {
+      const res = await fetch('./api/counties', { cache: 'no-store' });
+      const ct = res.headers.get('content-type') || '';
+      if (res.ok && ct.includes('application/json')) {
+        state.sourceMode = 'local';
+        return res.json();
+      }
+    } catch {
+      // Fall through to default Worker
     }
-  } catch {
-    // Fall through to static snapshot mode (GitHub Pages)
+  }
+
+  if (DEFAULT_WORKER_URL) {
+    try {
+      const res = await fetch(`${DEFAULT_WORKER_URL}/api/counties`, { cache: 'no-store' });
+      if (res.ok) {
+        state.sourceMode = 'worker';
+        return res.json();
+      }
+    } catch {
+      // Fall through to static snapshot mode (GitHub Pages)
+    }
   }
 
   state.sourceMode = 'static';
