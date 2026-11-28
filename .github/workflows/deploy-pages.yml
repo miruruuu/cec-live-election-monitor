@@ -1,12 +1,6 @@
 name: Deploy CEC Live Election Monitor to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
-  schedule:
-    # GitHub Actions scheduled workflows run at most every 5 minutes
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
